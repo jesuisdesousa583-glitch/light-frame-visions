@@ -8,6 +8,13 @@
       "when": 1797340808843,
       "tag": "0000_create_delivery_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797356415403,
+      "tag": "0001_pause_unapproved_delivery_tracking",
+      "breakpoints": true
     }
   ]
 }
