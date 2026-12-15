@@ -164,7 +164,7 @@ export default function Delivery() {
       {(cart || feito) && (
         <div className="fixed bottom-0 inset-x-0 p-4 z-30">
           <button onClick={() => setAberto(true)} className="max-w-5xl mx-auto w-full flex items-center justify-between bg-primary text-primary-foreground rounded-xl px-5 py-4 font-semibold shadow-lg">
-            {feito && !cart ? <span className="w-full text-center">🛵 Acompanhar entrega ao vivo</span> : <><span className="flex items-center gap-2"><ShoppingBag className="h-5 w-5" />{qtdTotal} item(ns)</span>
+            {feito && !cart ? <span className="w-full text-center">🛵 Acompanhar pedido</span> : <><span className="flex items-center gap-2"><ShoppingBag className="h-5 w-5" />{qtdTotal} item(ns)</span>
             <span>Ver sacola · {brl(total)}</span></>}
           </button>
         </div>
@@ -172,9 +172,9 @@ export default function Delivery() {
 
       <Sheet open={aberto} onOpenChange={(o) => { setAberto(o);  }}>
         <SheetContent className="theme-delivery w-full sm:max-w-md flex flex-col">
-          <SheetHeader><SheetTitle>{feito ? "Acompanhe seu pedido" : `Sacola · ${cart?.loja.nome ?? ""}`}</SheetTitle></SheetHeader>
-          {feito ? (
-            <div className="flex-1 overflow-y-auto pt-4"><TrackingMap loja={feito} /></div>
+          <SheetHeader><SheetTitle>{feito && !cart ? "Acompanhe seu pedido" : `Sacola · ${cart?.loja.nome ?? ""}`}</SheetTitle></SheetHeader>
+          {feito && !cart ? (
+            <div className="flex-1 overflow-y-auto pt-4"><TrackingMap loja={feito} endereco={endereco} /></div>
           ) : (
             <>
               <div className="flex-1 overflow-y-auto space-y-3 py-4">
@@ -194,7 +194,7 @@ export default function Delivery() {
                   ))}
                 </div>
               </div>
-              <Button size="lg" disabled={!endereco || !cart} onClick={() => { setFeito(cart!.loja.nome); setCart(null); }}>Fazer pedido · {brl(total)}</Button>
+              <Button size="lg" disabled={!endereco.trim() || !cart} onClick={() => { if (!cart) return; setFeito(cart.loja.nome); setCart(null); }}>Simular pedido · {brl(total)}</Button>
             </>
           )}
         </SheetContent>
