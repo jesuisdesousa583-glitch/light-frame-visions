@@ -14,6 +14,70 @@ export type Database = {
   }
   public: {
     Tables: {
+      courier_positions: {
+        Row: {
+          courier_id: string
+          created_at: string
+          id: string
+          lat: number
+          lng: number
+          order_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          courier_id: string
+          created_at?: string
+          id?: string
+          lat: number
+          lng: number
+          order_id: string
+        }
+        Update: {
+          courier_id?: string
+          created_at?: string
+          id?: string
+          lat?: number
+          lng?: number
+          order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "courier_positions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "delivery_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      delivery_orders: {
+        Row: {
+          created_at: string
+          endereco: string
+          id: string
+          loja: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          endereco: string
+          id?: string
+          loja: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          endereco?: string
+          id?: string
+          loja?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       messages: {
         Row: {
           content: string

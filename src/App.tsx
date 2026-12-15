@@ -21,6 +21,7 @@ import GuilhermeStokes from "./pages/GuilhermeStokes";
 import Pamonhas from "./pages/Pamonhas";
 import ProductDetail from "./pages/ProductDetail";
 import Delivery from "./pages/Delivery";
+import Courier from "./pages/Courier";
 import { DebugErrorThrower } from "@/components/debug/DebugErrorThrower";
 import { ErrorDebugPopup } from "@/components/debug/ErrorDebugPopup";
 
@@ -55,6 +56,7 @@ const App = () => (
             <Route path="/pamonhas" element={<Pamonhas />} />
             <Route path="/product/:handle" element={<ProductDetail />} />
             <Route path="/delivery" element={<Delivery />} />
+            <Route path="/entregador" element={<Courier />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>
