@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Search, Star, Clock, Bike, ArrowLeft, ShoppingBag, Plus, Minus, MapPin, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TrackingMap } from "@/components/delivery/TrackingMap";
-import { createDeliveryOrder } from "@/lib/deliveryTracking";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 type Item = { id: string; nome: string; desc: string; preco: number; emoji: string };
@@ -52,9 +51,6 @@ export default function Delivery() {
   const [endereco, setEndereco] = useState("");
   const [pago, setPago] = useState("pix");
   const [feito, setFeito] = useState<string | null>(null);
-  const [orderId, setOrderId] = useState<string | null>(null);
-  const [enviando, setEnviando] = useState(false);
-  const [erroPedido, setErroPedido] = useState<string | null>(null);
 
   const lista = useMemo(() => LOJAS.filter((l) =>
     (cat === "todos" || l.cat === cat) &&
@@ -178,7 +174,7 @@ export default function Delivery() {
         <SheetContent className="theme-delivery w-full sm:max-w-md flex flex-col">
           <SheetHeader><SheetTitle>{feito && !cart ? "Acompanhe seu pedido" : `Sacola · ${cart?.loja.nome ?? ""}`}</SheetTitle></SheetHeader>
           {feito && !cart ? (
-            <div className="flex-1 overflow-y-auto pt-4"><TrackingMap orderId={orderId} loja={feito} endereco={endereco} /></div>
+            <div className="flex-1 overflow-y-auto pt-4"><TrackingMap loja={feito} endereco={endereco} /></div>
           ) : (
             <>
               <div className="flex-1 overflow-y-auto space-y-3 py-4">
@@ -198,22 +194,7 @@ export default function Delivery() {
                   ))}
                 </div>
               </div>
-              {erroPedido && <p role="alert" className="text-sm text-destructive">{erroPedido}</p>}
-              <Button size="lg" disabled={!endereco.trim() || !cart || enviando} onClick={async () => {
-                if (!cart) return;
-                setEnviando(true);
-                setErroPedido(null);
-                try {
-                  const ordem = await createDeliveryOrder(cart.loja.nome, endereco.trim());
-                  setOrderId(ordem.id);
-                  setFeito(cart.loja.nome);
-                  setCart(null);
-                } catch (e) {
-                  setErroPedido(e instanceof Error ? e.message : "Não foi possível registrar o pedido.");
-                } finally {
-                  setEnviando(false);
-                }
-              }}>{enviando ? "Registrando pedido…" : `Fazer pedido · ${brl(total)}`}</Button>
+              <Button size="lg" disabled={!endereco.trim() || !cart} onClick={() => { if (!cart) return; setFeito(cart.loja.nome); setCart(null); }}>Simular pedido · {brl(total)}</Button>
             </>
           )}
         </SheetContent>
